@@ -1,0 +1,19 @@
+{
+  "sheet_1": [
+    525461,
+    "2009-12-01",
+    "2010-12-09"
+  ],
+  "overlap_removed": 22523,
+  "sheet_2": [
+    541910,
+    "2010-12-01",
+    "2011-12-09"
+  ],
+  "raw_rows": 1067371,
+  "no_customer": 235287,
+  "cancel_or_nonpositive": 18516,
+  "eligible_lines": 791045,
+  "customer_days": 33107,
+  "identified_buyers": 5878
+}

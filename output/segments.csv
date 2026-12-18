@@ -1,0 +1,5 @@
+segment,buyers,higher_spend,purchase_days,mean_spend,median_cut
+Lapsed repeat,552,283,2.9,1058.41,657.3
+Lapsed single,894,79,1.0,474.02,657.3
+Recent repeat,2146,1694,6.0,3308.11,657.3
+Recent single,705,93,1.0,405.66,657.3
