@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Day 31 reminder pilot | GrowthPulse</title><style>
+body{font:1.08rem/1.6 Arial,sans-serif;color:#182339;background:#fcfbf7;max-width:760px;margin:35px auto;padding:0 6%}a,small{color:#2549b4}small{font:bold .88rem monospace;letter-spacing:.08em}h1,h2{font:normal 2rem Georgia;letter-spacing:-.03em}h1{font-size:clamp(2.4rem,6vw,4rem);margin:15px 0}h2{margin:26px 0 12px}p{margin:10px 0}header,footer{padding:18px 0;border-bottom:1px solid #182339;margin-bottom:28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}section{border-block:1px solid #b4bece;padding:15px 0 26px;margin:28px 0}input{width:5em;padding:8px;font:inherit;color:inherit;border:1px solid #8b95a2;background:white;border-radius:4px}label{display:inline-flex;flex-direction:column;margin:8px 16px 12px 0;font-size:1rem}output{display:block;font:bold 1.25rem Arial;color:#2549b4;margin:15px 0}summary{cursor:pointer}footer{font-size:.95rem}</style></head>
+<body><header><a href="index.html">← GrowthPulse</a><span>Anandu Krishna Panicker</span></header>
+<small>PROPOSED EXPERIMENT &nbsp; / &nbsp; EMAIL</small>
+<h1>Would a reminder on day 31 bring more buyers back?</h1>
+<p>In the historical sample, 219 of the 743 buyers who hadn’t returned by day 30 made another purchase by day 90. There’s no record of who received marketing emails. Counting purchases after a reminder alone would give us no way to separate its effect from other reasons to buy.</p>
+<h2>How I’d run the test</h2>
+<ol><li>At the end of day 30, select opted-in first-time buyers without a repeat purchase. Exclude cancelled first orders and customers in competing experiments.</li><li>Randomize buyers evenly within each signup week. Both groups get the usual communications. Only the treatment group gets an extra product reminder on day 31.</li><li>Log assignment, delivery, purchases, refunds and unsubscribes. Retain buyers in their original groups even when delivery fails. Check for duplicate assignments and missing events.</li><li>Wait until all enrolled buyers reach day 90. Compare the groups’ repeat rates over days 31–90 in percentage points. Report a 95% confidence interval and net contribution per assigned buyer.</li></ol>
+<section><small>PLANNING TOOL &nbsp; / &nbsp; ILLUSTRATIVE INPUTS</small>
+<h2>Can the shop run a useful test?</h2>
+<p>Enter the shop’s historical repeat rate among eligible buyers and the smallest improvement worth detecting. For example, 30% to 35% is a five-point lift.</p>
+<label>Baseline (%)<input id=b type=number min=1 max=98 value=30 step=any></label><label>Lift (points)<input id=d type=number min=0.1 max=98 value=5 step=any></label><label>Eligible buyers per week<input id=w type=number min=1 step=1 value=150></label>
+<output id=result aria-live=polite></output>
+<details><summary>Calculation and assumptions</summary><p>Approximate two-sided test of two independent proportions with 5% significance, 80% power and equal allocation. With baseline p, target q and midpoint m, round up the square of [1.96√(2m(1−m)) + 0.842√(p(1−p)+q(1−q))] / (q−p) per group. Add 60 days after the final assignment. This assumes steady enrollment, independent customers and complete tracking. Validate the design before launch.</p></details></section>
+<h2>What would change my recommendation?</h2>
+<p>Before launch, agree on profit and unsubscribe limits and a fixed stopping date. Expand only if the evidence supports a commercially useful lift, the extra contribution covers costs and the opt-out limit holds. A small shop with too few buyers could start with interviews and an audit of purchase timing.</p>
+<h2>Why it matters for Canadian startups</h2>
+<p><a href="https://smile.io/customers/imgadgets">Smile.io’s case study on IMGadgets</a> describes a Canadian retailer exploring reminders about reward balances. That’s a setting where this test could be useful. The UK data supplies the example. Neither company commissioned this work.</p>
+<footer><a href="index.html">Back to the analysis</a><a href="https://www.linkedin.com/in/anandukrishna1/">LinkedIn ↗</a></footer>
+<script>
+const inputs=[...document.querySelectorAll('input')],out=document.querySelector('output');
+function calc(){
+const [a,d,w]=inputs.map(i=>i.valueAsNumber),p=a/100,q=(a+d)/100,m=(p+q)/2;
+if(inputs.some(i=>!Number.isFinite(i.valueAsNumber)||!i.validity.valid)||q>=1){out.textContent='Enter positive values with a target below 100% and a whole number of buyers.';return}
+let n=Math.ceil(((1.96*Math.sqrt(2*m*(1-m))+.842*Math.sqrt(p*(1-p)+q*(1-q)))/(q-p))**2);
+out.textContent=n.toLocaleString('en-CA')+' buyers per group · '+Math.ceil(2*n/w)+' weeks to enroll, then 60 days of follow-up.';
+}
+inputs.forEach(i=>i.oninput=calc);calc()
+</script></body></html>

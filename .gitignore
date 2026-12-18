@@ -1,0 +1,9 @@
+*.xlsx
+*.db
+*.zip
+.venv/
+__pycache__/
+
+!GrowthPulse-source.zip
+*.db-*
+.env
